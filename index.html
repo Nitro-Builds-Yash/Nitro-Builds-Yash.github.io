@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   
   <!-- Stylesheet (cache-busted for instant visual update) -->
-  <link rel="stylesheet" href="style.css?v=3.8" />
+  <link rel="stylesheet" href="style.css?v=5.0" />
 </head>
 <body>
   <!-- Custom Game Cursor -->
@@ -47,14 +47,15 @@
     </nav>
 
     <div class="hud-controls">
-      <!-- Player XP & Level HUD Indicator -->
-      <div class="hud-xp-badge" id="hudXpBadge" title="Your Visitor XP! Explore the deck to level up.">
+      <!-- Player XP & Level HUD Indicator (Click to open Quest Log) -->
+      <button class="hud-xp-badge" id="hudXpBadge" title="Click to open Quest Log &amp; Achievements!">
         <i class="fa-solid fa-bolt"></i> <span id="hudLevelText">LVL 1</span>
         <div class="hud-xp-bar-bg">
           <div class="hud-xp-bar-fill" id="hudXpFill" style="width: 25%;"></div>
         </div>
         <span class="hud-xp-num" id="hudXpNum">25 XP</span>
-      </div>
+        <span class="quest-log-hint"><i class="fa-solid fa-scroll"></i> LOG</span>
+      </button>
 
       <!-- Mini Audio FX Switch -->
       <button class="hud-btn" id="soundToggle" title="Toggle Sound FX (Web Audio 8-bit)">
@@ -956,6 +957,35 @@
     </div>
   </footer>
 
+  <!-- QUEST LOG / ACHIEVEMENTS MODAL -->
+  <div class="modal-backdrop" id="questModal">
+    <div class="modal-box quest-modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-scroll"></i> MISSION LOG // ACHIEVEMENTS</h3>
+        <button class="modal-close" id="closeQuestBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="quest-summary-bar">
+          <div class="quest-stat">
+            <span class="quest-stat-lbl">OPERATOR RANK</span>
+            <span class="quest-stat-val" id="questRankDisplay">LVL 1 - EXPLORER</span>
+          </div>
+          <div class="quest-stat">
+            <span class="quest-stat-lbl">EXPERIENCE</span>
+            <span class="quest-stat-val" id="questXpDisplay">25 / 200 XP</span>
+          </div>
+          <div class="quest-stat">
+            <span class="quest-stat-lbl">MISSIONS CLEARED</span>
+            <span class="quest-stat-val" id="questUnlockedDisplay">1 / 8</span>
+          </div>
+        </div>
+        <div class="quest-list" id="questListContainer">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- RESUME POPUP MODAL -->
   <div class="modal-backdrop" id="resumeModal">
     <div class="modal-box">
@@ -988,6 +1018,6 @@
   </div>
 
   <!-- Main JavaScript File -->
-  <script src="script.js?v=4.0"></script>
+  <script src="script.js?v=5.0"></script>
 </body>
 </html>

@@ -141,7 +141,7 @@ function initCustomCursor() {
     });
     el.addEventListener('mouseleave', () => {
       follower.style.transform = 'translate(-50%, -50%) scale(1)';
-      follower.style.borderColor = 'rgba(0, 240, 255, 0.4)';
+      follower.style.borderColor = 'rgba(255, 255, 255, 0.4)';
     });
   });
 }
@@ -178,7 +178,7 @@ function initBackgroundCanvas() {
     ctx.clearRect(0, 0, width, height);
 
     // Subtle Lite Blue Grid lines
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.025)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
     ctx.lineWidth = 1;
     const gridSize = 65;
     for (let x = 0; x < width; x += gridSize) {
@@ -204,7 +204,7 @@ function initBackgroundCanvas() {
       if (s.x > width) s.x = 0;
       if (s.x < 0) s.x = width;
 
-      ctx.fillStyle = `rgba(56, 189, 248, ${s.opacity})`;
+      ctx.fillStyle = `rgba(255, 255, 255, ${s.opacity})`;
       ctx.fillRect(s.x, s.y, s.size, s.size);
     }
 
@@ -545,10 +545,10 @@ class OdysseyArcadeManager {
       level: 1,
       animating: false,
       grid: [
-        { id: 0, x: 170, y: 80, size: 70, color: '#00f0ff', label: 'ITHACA', active: false },
-        { id: 1, x: 260, y: 80, size: 70, color: '#38bdf8', label: 'AEAEA', active: false },
-        { id: 2, x: 350, y: 80, size: 70, color: '#6366f1', label: 'TROY', active: false },
-        { id: 3, x: 170, y: 170, size: 70, color: '#10b981', label: 'OGYGIA', active: false },
+        { id: 0, x: 170, y: 80, size: 70, color: '#ffffff', label: 'ITHACA', active: false },
+        { id: 1, x: 260, y: 80, size: 70, color: '#e4e4e7', label: 'AEAEA', active: false },
+        { id: 2, x: 350, y: 80, size: 70, color: '#a1a1aa', label: 'TROY', active: false },
+        { id: 3, x: 170, y: 170, size: 70, color: '#ffffff', label: 'OGYGIA', active: false },
         { id: 4, x: 260, y: 170, size: 70, color: '#f43f5e', label: 'CYCLOPS', active: false },
         { id: 5, x: 350, y: 170, size: 70, color: '#e0e7ff', label: 'SIRENS', active: false }
       ]
@@ -817,7 +817,7 @@ class OdysseyArcadeManager {
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     // Stars
-    this.ctx.fillStyle = 'rgba(0, 240, 255, 0.4)';
+    this.ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
     for (let i = 0; i < 35; i++) {
       this.ctx.fillRect((i * 37) % 600, (i * 29) % 380, 2, 2);
     }
@@ -868,14 +868,14 @@ class OdysseyArcadeManager {
     const bg = this.bowGame;
 
     // Draw Great Bow on Left
-    this.ctx.strokeStyle = '#38bdf8';
+    this.ctx.strokeStyle = '#e4e4e7';
     this.ctx.lineWidth = 4;
     this.ctx.beginPath();
     this.ctx.arc(45, 190, 48, -Math.PI / 2.6, Math.PI / 2.6, false);
     this.ctx.stroke();
 
     // Bowstring
-    this.ctx.strokeStyle = '#00f0ff';
+    this.ctx.strokeStyle = '#ffffff';
     this.ctx.lineWidth = 1.5;
     this.ctx.beginPath();
     this.ctx.moveTo(60, 150);
@@ -898,7 +898,7 @@ class OdysseyArcadeManager {
       this.ctx.stroke();
 
       // Axe Blade
-      this.ctx.fillStyle = axe.cleared ? '#00f0ff' : '#64748b';
+      this.ctx.fillStyle = axe.cleared ? '#ffffff' : '#64748b';
       this.ctx.beginPath();
       this.ctx.moveTo(axe.x - 6, axe.targetY - 18);
       this.ctx.lineTo(axe.x + 8, axe.targetY - 24);
@@ -907,14 +907,14 @@ class OdysseyArcadeManager {
       this.ctx.fill();
 
       // Iron Ring Socket (Hole to shoot through)
-      this.ctx.strokeStyle = axe.cleared ? '#00f0ff' : '#94a3b8';
+      this.ctx.strokeStyle = axe.cleared ? '#ffffff' : '#94a3b8';
       this.ctx.lineWidth = 2;
       this.ctx.beginPath();
       this.ctx.arc(axe.x, axe.targetY, axe.ringRadius, 0, Math.PI * 2);
       this.ctx.stroke();
 
       // Ring index marker
-      this.ctx.fillStyle = axe.cleared ? '#00f0ff' : '#64748b';
+      this.ctx.fillStyle = axe.cleared ? '#ffffff' : '#64748b';
       this.ctx.font = '7px "Press Start 2P"';
       this.ctx.textAlign = 'center';
       this.ctx.fillText(`${index + 1}`, axe.x, axe.targetY + 34);
@@ -932,7 +932,7 @@ class OdysseyArcadeManager {
       }
 
       // Draw Aiming Reticle
-      this.ctx.strokeStyle = '#00f0ff';
+      this.ctx.strokeStyle = '#ffffff';
       this.ctx.lineWidth = 2;
       this.ctx.beginPath();
       this.ctx.arc(160, bg.reticleY, 14, 0, Math.PI * 2);
@@ -943,7 +943,7 @@ class OdysseyArcadeManager {
       this.ctx.stroke();
 
       // Aim Laser guideline
-      this.ctx.strokeStyle = 'rgba(0, 240, 255, 0.25)';
+      this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
       this.ctx.setLineDash([4, 4]);
       this.ctx.beginPath();
       this.ctx.moveTo(60, 190);
@@ -959,7 +959,7 @@ class OdysseyArcadeManager {
       arr.y += arr.vy;
 
       // Draw Gold/Cyan Sacred Arrow
-      this.ctx.strokeStyle = '#00f0ff';
+      this.ctx.strokeStyle = '#ffffff';
       this.ctx.lineWidth = 3;
       this.ctx.beginPath();
       this.ctx.moveTo(arr.x - 22, arr.y);
@@ -976,7 +976,7 @@ class OdysseyArcadeManager {
       this.ctx.fill();
 
       // Arrow feathers
-      this.ctx.strokeStyle = '#38bdf8';
+      this.ctx.strokeStyle = '#e4e4e7';
       this.ctx.lineWidth = 2;
       this.ctx.beginPath();
       this.ctx.moveTo(arr.x - 22, arr.y - 4);
@@ -994,7 +994,7 @@ class OdysseyArcadeManager {
             arr.ringsPierced++;
             this.score += 25;
             synth.coin();
-            this.explode(axe.x, axe.targetY, '#00f0ff');
+            this.explode(axe.x, axe.targetY, '#ffffff');
             this.updateHud();
           } else {
             // Struck axe shaft/metal rim!
@@ -1093,7 +1093,7 @@ class OdysseyArcadeManager {
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     // Stars drift
-    this.ctx.fillStyle = 'rgba(0, 240, 255, 0.3)';
+    this.ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
     for (let i = 0; i < 20; i++) {
       this.ctx.fillRect((i * 45 + Date.now() * 0.03) % 600, (i * 35) % 380, 2, 2);
     }
@@ -1137,7 +1137,7 @@ class OdysseyArcadeManager {
     if (this.player.movingRight && this.player.x < this.canvas.width - this.player.width) this.player.x += this.player.speed;
 
     // Draw Odysseus Vessel
-    this.drawShip(this.player.x, this.player.y, '#00f0ff');
+    this.drawShip(this.player.x, this.player.y, '#ffffff');
 
     this.spawnTimer++;
     if (this.spawnTimer > 32) {
@@ -1156,7 +1156,7 @@ class OdysseyArcadeManager {
       const it = this.items[i];
       it.y += it.speed;
 
-      this.ctx.fillStyle = it.isGood ? '#00f0ff' : '#ff0055';
+      this.ctx.fillStyle = it.isGood ? '#ffffff' : '#ff0055';
       this.ctx.beginPath();
       this.ctx.arc(it.x, it.y, it.radius, 0, Math.PI * 2);
       this.ctx.fill();
@@ -1171,7 +1171,7 @@ class OdysseyArcadeManager {
         if (it.isGood) {
           synth.coin();
           this.score += 10;
-          this.explode(it.x, it.y, '#00f0ff');
+          this.explode(it.x, it.y, '#ffffff');
         } else {
           synth.hit();
           this.lives--;
@@ -1196,15 +1196,15 @@ class OdysseyArcadeManager {
     if (this.player.movingLeft && this.player.x > 0) this.player.x -= this.player.speed;
     if (this.player.movingRight && this.player.x < this.canvas.width - this.player.width) this.player.x += this.player.speed;
 
-    this.drawShip(this.player.x, this.player.y, '#38bdf8');
+    this.drawShip(this.player.x, this.player.y, '#e4e4e7');
 
     // Update Lasers
     for (let l = this.lasers.length - 1; l >= 0; l--) {
       const laser = this.lasers[l];
       laser.y -= laser.speed;
 
-      this.ctx.fillStyle = '#00f0ff';
-      this.ctx.shadowColor = '#00f0ff';
+      this.ctx.fillStyle = '#ffffff';
+      this.ctx.shadowColor = '#ffffff';
       this.ctx.shadowBlur = 8;
       this.ctx.fillRect(laser.x, laser.y, laser.width, laser.height);
       this.ctx.shadowBlur = 0;
@@ -1232,7 +1232,7 @@ class OdysseyArcadeManager {
       en.y += en.speed;
 
       // Draw Cyclops Drone
-      this.ctx.fillStyle = '#6366f1';
+      this.ctx.fillStyle = '#a1a1aa';
       this.ctx.fillRect(en.x, en.y, en.width, en.height);
       // Cyclops Single Eye
       this.ctx.fillStyle = '#ff0055';
@@ -1249,7 +1249,7 @@ class OdysseyArcadeManager {
         ) {
           synth.hit();
           this.score += 20;
-          this.explode(en.x + en.width / 2, en.y + en.height / 2, '#6366f1');
+          this.explode(en.x + en.width / 2, en.y + en.height / 2, '#a1a1aa');
           this.enemies.splice(e, 1);
           this.lasers.splice(l, 1);
           this.updateHud();
@@ -1287,7 +1287,7 @@ class OdysseyArcadeManager {
 
     this.tapestry.grid.forEach((node) => {
       this.ctx.fillStyle = node.active ? '#ffffff' : (this.tapestry.animating ? 'rgba(8, 20, 38, 0.9)' : 'rgba(15, 28, 52, 0.85)');
-      this.ctx.strokeStyle = node.active ? '#00f0ff' : node.color;
+      this.ctx.strokeStyle = node.active ? '#ffffff' : node.color;
       this.ctx.lineWidth = node.active ? 4 : 2;
 
       this.ctx.beginPath();
@@ -1319,7 +1319,7 @@ class OdysseyArcadeManager {
     this.ctx.fill();
 
     // Thruster glow
-    this.ctx.fillStyle = '#00f0ff';
+    this.ctx.fillStyle = '#ffffff';
     this.ctx.fillRect(x + this.player.width / 2 - 3, y + this.player.height - 2, 6, 5);
   }
 }
@@ -1440,6 +1440,26 @@ class GamificationEngine {
     this.achTitle = document.getElementById('achTitle');
     this.achDesc = document.getElementById('achDesc');
 
+    // Quest Modal Elements
+    this.questModal = document.getElementById('questModal');
+    this.closeQuestBtn = document.getElementById('closeQuestBtn');
+    this.questRankDisplay = document.getElementById('questRankDisplay');
+    this.questXpDisplay = document.getElementById('questXpDisplay');
+    this.questUnlockedDisplay = document.getElementById('questUnlockedDisplay');
+    this.questListContainer = document.getElementById('questListContainer');
+
+    this.allQuests = [
+      { id: 'first_visit', title: 'Cadet Arrival', desc: 'Initialize connection to Athota Yashwanth flight deck', xp: 25, icon: 'fa-user-astronaut' },
+      { id: 'proj_omnichunk', title: 'OmniChunk Recon', desc: 'Inspect Agentic RAG multi-modal layout engine & benchmarks', xp: 20, icon: 'fa-brain' },
+      { id: 'proj_medscout', title: 'MedScout Scan', desc: 'Analyze biomedical semantic engine & MeSH vector hierarchy', xp: 20, icon: 'fa-dna' },
+      { id: 'proj_halo', title: 'Halo Operations', desc: 'Audit decentralized messaging & multi-tier edge architecture', xp: 20, icon: 'fa-satellite-dish' },
+      { id: 'proj_voxcode', title: 'VoxCode Compile', desc: 'Examine offline speech-to-code compiler & abstract syntax AST', xp: 20, icon: 'fa-code-branch' },
+      { id: 'skills_surveyed', title: 'Arsenal Master', desc: 'Filter through Python, FastAPI, Vector DBs & PyTorch toolsets', xp: 25, icon: 'fa-microchip' },
+      { id: 'exp_read', title: 'OMICS Campaign Recon', desc: 'Review high-concurrency production engineering history', xp: 30, icon: 'fa-briefcase' },
+      { id: 'arcade_warrior', title: 'Odyssey Pilot', desc: 'Launch and battle in the retro Odyssey Arcade simulator', xp: 30, icon: 'fa-gamepad' },
+      { id: 'konami_god', title: 'Odysseus Mythic Key', desc: 'Input the legendary 30-Lives Konami Code secret sequence', xp: 150, icon: 'fa-shield-halved' }
+    ];
+
     this.konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
     this.konamiIndex = 0;
 
@@ -1449,7 +1469,7 @@ class GamificationEngine {
     // First visit welcome XP
     if (!this.unlocked.includes('first_visit')) {
       setTimeout(() => {
-        this.unlock('first_visit', 'Cadet of Ithaca', 'Arrived at Athota Yashwanth\'s Flight Deck! (+25 XP)', 25);
+        this.unlock('first_visit', 'Cadet Arrival', 'Arrived at Athota Yashwanth\'s Flight Deck! (+25 XP)', 25);
       }, 1500);
     }
   }
@@ -1458,11 +1478,35 @@ class GamificationEngine {
     return Math.floor(this.xp / 100) + 1;
   }
 
-  addXP(amount, reason) {
+  getRankTitle(level) {
+    if (level === 1) return 'LVL 1 - CADET';
+    if (level === 2) return 'LVL 2 - OPERATOR';
+    if (level === 3) return 'LVL 3 - ARCHITECT';
+    if (level >= 4) return `LVL ${level} - GRANDMASTER`;
+    return `LVL ${level}`;
+  }
+
+  spawnFloatingXP(text, x, y) {
+    const el = document.createElement('div');
+    el.className = 'floating-xp-text';
+    el.textContent = text;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    document.body.appendChild(el);
+    setTimeout(() => {
+      el.remove();
+    }, 850);
+  }
+
+  addXP(amount, reason, event) {
     this.xp += amount;
     localStorage.setItem('yash_visitor_xp', this.xp);
     synth.coin();
     this.updateUI();
+
+    if (event && event.clientX && event.clientY) {
+      this.spawnFloatingXP(`+${amount} XP`, event.clientX - 20, event.clientY - 20);
+    }
   }
 
   updateUI() {
@@ -1472,13 +1516,61 @@ class GamificationEngine {
     if (this.levelText) this.levelText.textContent = `LVL ${level}`;
     if (this.xpFill) this.xpFill.style.width = `${progressInLevel}%`;
     if (this.xpNum) this.xpNum.textContent = `${this.xp} XP`;
+
+    // Update Quest Modal stats
+    if (this.questRankDisplay) this.questRankDisplay.textContent = this.getRankTitle(level);
+    if (this.questXpDisplay) this.questXpDisplay.textContent = `${this.xp} / ${level * 100} XP`;
+    if (this.questUnlockedDisplay) {
+      this.questUnlockedDisplay.textContent = `${this.unlocked.length} / ${this.allQuests.length}`;
+    }
+
+    this.renderQuestList();
   }
 
-  unlock(id, title, desc, xpGain = 50) {
+  renderQuestList() {
+    if (!this.questListContainer) return;
+    this.questListContainer.innerHTML = '';
+
+    this.allQuests.forEach((quest) => {
+      const isDone = this.unlocked.includes(quest.id);
+      const item = document.createElement('div');
+      item.className = `quest-item ${isDone ? 'unlocked' : ''}`;
+      item.innerHTML = `
+        <div class="quest-item-left">
+          <div class="quest-item-icon">
+            <i class="fa-solid ${isDone ? 'fa-check' : quest.icon}"></i>
+          </div>
+          <div class="quest-item-info">
+            <h4>${quest.title} ${isDone ? '<span style="font-size: 0.7em; color: #ffffff; opacity: 0.8;">[COMPLETE]</span>' : ''}</h4>
+            <p>${quest.desc}</p>
+          </div>
+        </div>
+        <div class="quest-item-xp">${isDone ? 'CLAIMED' : `+${quest.xp} XP`}</div>
+      `;
+      this.questListContainer.appendChild(item);
+    });
+  }
+
+  openQuestModal() {
+    if (this.questModal) {
+      this.questModal.classList.add('active');
+      synth.laser();
+      this.renderQuestList();
+    }
+  }
+
+  closeQuestModal() {
+    if (this.questModal) {
+      this.questModal.classList.remove('active');
+      synth.laser();
+    }
+  }
+
+  unlock(id, title, desc, xpGain = 50, event = null) {
     if (this.unlocked.includes(id)) return;
     this.unlocked.push(id);
     localStorage.setItem('yash_achievements', JSON.stringify(this.unlocked));
-    this.addXP(xpGain);
+    this.addXP(xpGain, title, event);
 
     if (this.toast && this.achTitle && this.achDesc) {
       this.achTitle.textContent = title;
@@ -1493,6 +1585,26 @@ class GamificationEngine {
   }
 
   bindEvents() {
+    // Open Quest Modal on clicking HUD XP badge
+    if (this.badgeEl) {
+      this.badgeEl.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.openQuestModal();
+      });
+    }
+
+    if (this.closeQuestBtn) {
+      this.closeQuestBtn.addEventListener('click', () => {
+        this.closeQuestModal();
+      });
+    }
+
+    if (this.questModal) {
+      this.questModal.addEventListener('click', (e) => {
+        if (e.target === this.questModal) this.closeQuestModal();
+      });
+    }
+
     // Secret Konami Code Easter Egg
     window.addEventListener('keydown', (e) => {
       const key = e.key;
@@ -1503,26 +1615,26 @@ class GamificationEngine {
           this.konamiIndex = 0;
           this.unlock('konami_god', 'Odysseus Mythic Key', 'Entered the 30-Lives Konami Code! Overclocked flight shields unlocked. (+150 XP)', 150);
           synth.odysseyHorn();
-          document.body.style.filter = 'hue-rotate(180deg)';
-          setTimeout(() => { document.body.style.filter = 'none'; }, 3000);
+          document.body.style.filter = 'invert(1)';
+          setTimeout(() => { document.body.style.filter = 'none'; }, 2500);
         }
       } else {
         this.konamiIndex = 0;
       }
     });
 
-    // Award XP when browsing different project missions
+    // Award XP when browsing different project missions with floating numbers
     document.querySelectorAll('.project-select-item').forEach((item) => {
-      item.addEventListener('click', () => {
+      item.addEventListener('click', (e) => {
         const proj = item.getAttribute('data-project');
-        this.unlock(`proj_${proj}`, `Telemetry Decoded: ${proj.toUpperCase()}`, `Inspected architecture & live benchmarks (+20 XP)`, 20);
+        this.unlock(`proj_${proj}`, `Telemetry Decoded: ${proj.toUpperCase()}`, `Inspected architecture & live benchmarks (+20 XP)`, 20, e);
       });
     });
 
     // Award XP on clicking skill filters
     document.querySelectorAll('.filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        this.unlock('skills_surveyed', 'Arsenal Master', 'Analyzed complete technical stack and toolset (+25 XP)', 25);
+      btn.addEventListener('click', (e) => {
+        this.unlock('skills_surveyed', 'Arsenal Master', 'Analyzed complete technical stack and toolset (+25 XP)', 25, e);
       });
     });
 
@@ -1540,8 +1652,8 @@ class GamificationEngine {
 
     // Award XP on launching arcade games
     document.querySelectorAll('.arcade-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        this.unlock('arcade_warrior', 'Odyssey Pilot', 'Booted up the Odysseus Arcade retro battle simulator (+30 XP)', 30);
+      btn.addEventListener('click', (e) => {
+        this.unlock('arcade_warrior', 'Odyssey Pilot', 'Booted up the Odysseus Arcade retro battle simulator (+30 XP)', 30, e);
       });
     });
   }
