@@ -25,7 +25,11 @@
   --font-main: 'Outfit', sans-serif;
   --font-mono: 'Fira Code', monospace;
   --font-pixel: 'Press Start 2P', cursive;
-  --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --glass-bg: rgba(10, 10, 10, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-hover-border: rgba(255, 255, 255, 0.38);
+  --glow-subtle: 0 0 20px rgba(255, 255, 255, 0.08);
 }
 
 * {
@@ -94,30 +98,32 @@ body {
 /* --- DYNAMIC FLOATING ISLAND TOP NAVIGATION --- */
 .hud-header {
   position: fixed;
-  top: 14px;
+  top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  width: calc(100% - 2.5rem);
-  max-width: 1220px;
-  height: 64px;
-  background: rgba(6, 12, 24, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  width: calc(100% - 2rem);
+  max-width: 1280px;
+  min-height: 58px;
+  background: rgba(8, 8, 8, 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.5rem;
+  padding: 0.4rem 1.25rem;
   z-index: 1000;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition: var(--transition);
+  flex-wrap: nowrap;
 }
 
 .hud-left {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .brand-glitch {
@@ -174,21 +180,23 @@ body {
 .hud-nav {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.35rem;
+  flex-shrink: 1;
 }
 
 .hud-link {
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 500;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   transition: var(--transition);
   position: relative;
-  padding: 6px 10px;
+  padding: 6px 8px;
   border-radius: 8px;
+  white-space: nowrap;
 }
 
 .hud-link:hover, .hud-link.active {
@@ -203,7 +211,8 @@ body {
 .hud-controls {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.45rem;
+  flex-shrink: 0;
 }
 
 .hud-btn {
@@ -287,7 +296,7 @@ body {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  background: rgba(6, 12, 24, 0.95);
+  background: rgba(12, 12, 12, 0.85);
   border: 1px solid var(--accent-cyan);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 255, 255, 0.35);
   border-radius: 14px;
@@ -355,7 +364,7 @@ body {
   top: 86px;
   left: 5%;
   width: 90%;
-  background: rgba(6, 12, 24, 0.98);
+  background: rgba(10, 10, 10, 0.92);
   border: 1px solid var(--border-glow);
   border-radius: 16px;
   padding: 1.5rem;
@@ -488,7 +497,7 @@ body {
 
 /* Terminal Line */
 .terminal-banner {
-  background: rgba(6, 12, 24, 0.95);
+  background: rgba(12, 12, 12, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.3);
   padding: 10px 18px;
   border-radius: 10px;
@@ -542,10 +551,18 @@ body {
 }
 
 .primary-btn {
-  background: linear-gradient(135deg, #ffffff, #e4e4e7);
+  background: #ffffff;
   color: #000000;
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.4);
-  border: none;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  background: #f4f4f5;
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.45);
 }
 
 .primary-btn:hover {
@@ -568,8 +585,16 @@ body {
 
 .secondary-btn {
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.1);
 }
 
 .secondary-btn:hover {
@@ -581,13 +606,15 @@ body {
 
 /* Hero Right Side: Holographic Radar HUD Card */
 .hero-radar-card {
-  background: rgba(6, 12, 24, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 20px;
-  padding: 1.75rem;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 22px;
+  padding: 1.85rem;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7), inset 0 0 25px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .hero-radar-card::before {
@@ -675,7 +702,7 @@ body {
 }
 
 .stat-card {
-  background: rgba(6, 12, 24, 0.85);
+  background: rgba(10, 10, 10, 0.75);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 3px solid var(--accent-cyan);
@@ -781,11 +808,25 @@ body {
   display: grid;
   grid-template-columns: 340px 1fr;
   gap: 2rem;
-  background: var(--bg-deep);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 22px;
-  padding: 1.5rem;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 255, 255, 0.1);
+  background: rgba(8, 8, 8, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-deck-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
 }
 
 /* Project Selection List (Left Deck) */
@@ -1044,6 +1085,9 @@ body {
 }
 
 .about-card {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
   background: var(--bg-card);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
@@ -1601,7 +1645,7 @@ body {
 }
 
 .arcade-tab-btn {
-  background: rgba(8, 16, 32, 0.9);
+  background: rgba(14, 14, 14, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: var(--text-secondary);
   font-family: var(--font-pixel);
@@ -2293,15 +2337,27 @@ body {
   justify-content: flex-end;
 }
 
-/* RESPONSIVE DESIGN */
+/* RESPONSIVE DESIGN FOR LAPTOPS & TABLETS */
+@media (max-width: 1200px) {
+  .hud-nav { gap: 0.2rem; }
+  .hud-link { font-size: 0.78rem; padding: 5px 6px; }
+  .hud-link i { font-size: 0.75rem; }
+  .hud-status-badge { display: none; }
+  .quest-log-hint { display: none; }
+}
+
+@media (max-width: 1040px) {
+  .hud-nav { display: none; }
+  .hamburger-btn { display: flex; }
+  .hud-status-badge { display: inline-flex; }
+}
+
 @media (max-width: 992px) {
   .hero-dashboard-layout { grid-template-columns: 1fr; }
   .hero-title { font-size: 2.6rem; }
   .projects-deck-container { grid-template-columns: 1fr; }
   .about-grid, .edu-cert-grid, .contact-wrapper { grid-template-columns: 1fr; }
   .hero-stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .hud-nav { display: none; }
-  .hamburger-btn { display: flex; }
 }
 
 @media (max-width: 600px) {
