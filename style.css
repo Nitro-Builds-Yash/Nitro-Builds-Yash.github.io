@@ -19,8 +19,8 @@
   --border-strong: rgba(255, 255, 255, 0.25);
   
   --text-primary: #ffffff;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-secondary: #cccccc;
+  --text-muted: #888888;
   
   --font-main: 'Outfit', sans-serif;
   --font-mono: 'Fira Code', monospace;
@@ -554,7 +554,7 @@ body {
 }
 
 .arcade-btn {
-  background: linear-gradient(135deg, #051937, #004d7a);
+  background: linear-gradient(135deg, #1a1a1a, #333333);
   border: 1px solid var(--accent-cyan);
   color: var(--accent-cyan);
   box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
@@ -873,7 +873,7 @@ body {
 
 /* Project Showcase Stage (Right Side) */
 .project-showcase-stage {
-  background: #030816;
+  background: #080808;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   padding: 2.25rem;
@@ -1436,15 +1436,15 @@ body {
 .arcade-cabinet {
   max-width: 680px;
   margin: 0 auto;
-  background: #030816;
-  border: 4px solid #0d223f;
+  background: #080808;
+  border: 4px solid #222222;
   border-radius: 20px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 255, 255, 0.2);
   overflow: hidden;
 }
 
 .cabinet-marquee {
-  background: linear-gradient(90deg, #0284c7, #ffffff, #a1a1aa);
+  background: linear-gradient(90deg, #ffffff, #ffffff, #a1a1aa);
   padding: 10px 15px;
   text-align: center;
 }
@@ -1460,7 +1460,7 @@ body {
 .arcade-screen-wrapper {
   position: relative;
   background: #000000;
-  border: 3px solid #071526;
+  border: 3px solid #1c1c1c;
   margin: 12px;
   border-radius: 12px;
   overflow: hidden;
@@ -1470,7 +1470,7 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  background: #020610;
+  background: #050505;
 }
 
 .game-overlay {
@@ -1544,8 +1544,8 @@ body {
 
 .cabinet-controls {
   padding: 1rem 1.5rem;
-  background: #030816;
-  border-top: 2px solid #0d223f;
+  background: #080808;
+  border-top: 2px solid #222222;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1559,8 +1559,8 @@ body {
 }
 
 .control-btn {
-  background: #0c1a2d;
-  border: 1px solid #17365d;
+  background: #141414;
+  border: 1px solid #2a2a2a;
   color: #fff;
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -1649,7 +1649,7 @@ body {
   transition: var(--transition);
 }
 
-.red-btn { background: #ff0055; color: #fff; }
+.red-btn { background: #ffffff; color: #fff; }
 .cyan-btn { background: #ffffff; color: #000; font-weight: 700; }
 .action-btn:active { transform: scale(0.92); }
 
@@ -1855,7 +1855,7 @@ body {
 
 /* Contact Form Panel */
 .contact-form-panel {
-  background: #030816;
+  background: #080808;
   border: 1px solid var(--border-glow);
   border-radius: 16px;
   padding: 2rem;
@@ -1877,9 +1877,9 @@ body {
   border-radius: 50%;
 }
 
-.terminal-dot.red { background: #ff5f56; }
+.terminal-dot.red { background: #777777; }
 .terminal-dot.yellow { background: #ffffff; }
-.terminal-dot.green { background: #27c93f; }
+.terminal-dot.green { background: #ffffff; }
 
 .terminal-title {
   font-family: var(--font-mono);
@@ -1929,7 +1929,7 @@ body {
 }
 
 .form-group select option {
-  background: #030816;
+  background: #080808;
   color: #fff;
 }
 
@@ -2062,7 +2062,7 @@ body {
 }
 
 .modal-box {
-  background: #040d1a;
+  background: #101010;
   border: 1px solid var(--accent-cyan);
   border-radius: 16px;
   width: 100%;
@@ -2073,7 +2073,7 @@ body {
 
 .modal-header {
   padding: 1.25rem 1.5rem;
-  background: #020710;
+  background: #080808;
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   justify-content: space-between;
@@ -2311,4 +2311,36 @@ body {
   .stage-metrics-grid { grid-template-columns: 1fr; }
   .arcade-status-panel { display: none; }
   .custom-cursor, .custom-cursor-follower { display: none !important; }
+}
+
+/* --- PURE HIGH-CONTRAST BLACK AND WHITE GAMING RETRO CRT SCANLINES --- */
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.3) 50%);
+  background-size: 100% 3px;
+  z-index: 99990;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+/* Crisp Monochrome Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 4px;
+  border: 1px solid #444444;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
 }

@@ -549,8 +549,8 @@ class OdysseyArcadeManager {
         { id: 1, x: 260, y: 80, size: 70, color: '#e4e4e7', label: 'AEAEA', active: false },
         { id: 2, x: 350, y: 80, size: 70, color: '#a1a1aa', label: 'TROY', active: false },
         { id: 3, x: 170, y: 170, size: 70, color: '#ffffff', label: 'OGYGIA', active: false },
-        { id: 4, x: 260, y: 170, size: 70, color: '#f43f5e', label: 'CYCLOPS', active: false },
-        { id: 5, x: 350, y: 170, size: 70, color: '#e0e7ff', label: 'SIRENS', active: false }
+        { id: 4, x: 260, y: 170, size: 70, color: '#888888', label: 'CYCLOPS', active: false },
+        { id: 5, x: 350, y: 170, size: 70, color: '#cccccc', label: 'SIRENS', active: false }
       ]
     };
 
@@ -813,7 +813,7 @@ class OdysseyArcadeManager {
   }
 
   renderIdlePreview() {
-    this.ctx.fillStyle = '#020610';
+    this.ctx.fillStyle = '#050505';
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     // Stars
@@ -999,7 +999,7 @@ class OdysseyArcadeManager {
           } else {
             // Struck axe shaft/metal rim!
             synth.hit();
-            this.explode(axe.x, arr.y, '#ff0055');
+            this.explode(axe.x, arr.y, '#ffffff');
             arr.inFlight = false;
             bg.arrow = null;
           }
@@ -1089,7 +1089,7 @@ class OdysseyArcadeManager {
   loop() {
     if (!this.gameRunning) return;
 
-    this.ctx.fillStyle = '#020610';
+    this.ctx.fillStyle = '#050505';
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     // Stars drift
@@ -1156,7 +1156,7 @@ class OdysseyArcadeManager {
       const it = this.items[i];
       it.y += it.speed;
 
-      this.ctx.fillStyle = it.isGood ? '#ffffff' : '#ff0055';
+      this.ctx.fillStyle = it.isGood ? '#ffffff' : '#ffffff';
       this.ctx.beginPath();
       this.ctx.arc(it.x, it.y, it.radius, 0, Math.PI * 2);
       this.ctx.fill();
@@ -1175,7 +1175,7 @@ class OdysseyArcadeManager {
         } else {
           synth.hit();
           this.lives--;
-          this.explode(it.x, it.y, '#ff0055');
+          this.explode(it.x, it.y, '#ffffff');
           if (this.lives <= 0) {
             this.updateHud();
             this.gameOver('Scylla & the Sirens devoured your starship!');
@@ -1235,7 +1235,7 @@ class OdysseyArcadeManager {
       this.ctx.fillStyle = '#a1a1aa';
       this.ctx.fillRect(en.x, en.y, en.width, en.height);
       // Cyclops Single Eye
-      this.ctx.fillStyle = '#ff0055';
+      this.ctx.fillStyle = '#ffffff';
       this.ctx.beginPath();
       this.ctx.arc(en.x + en.width / 2, en.y + en.height / 2, 7, 0, Math.PI * 2);
       this.ctx.fill();
@@ -1261,7 +1261,7 @@ class OdysseyArcadeManager {
       if (en.y + en.height >= this.player.y && en.x + en.width >= this.player.x && en.x <= this.player.x + this.player.width) {
         synth.hit();
         this.lives--;
-        this.explode(en.x + en.width / 2, en.y + en.height / 2, '#ff0055');
+        this.explode(en.x + en.width / 2, en.y + en.height / 2, '#ffffff');
         this.enemies.splice(e, 1);
         if (this.lives <= 0) {
           this.updateHud();
