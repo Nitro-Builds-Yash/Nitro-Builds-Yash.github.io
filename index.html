@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=8.0" />
+  <link rel="stylesheet" href="style.css?v=9.0" />
 </head>
 <body>
   <!-- Scroll progress, drawn as a small XP bar -->
@@ -41,6 +41,7 @@
     <!-- HERO -->
     <section class="hero">
       <canvas id="gridCanvas" aria-hidden="true"></canvas>
+      <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
       <div class="hero-inner">
         <div class="hero-text reveal">
           <span class="status-pill"><span class="dot"></span> Open to work · Hyderabad, India</span>
@@ -89,12 +90,18 @@
         <div class="stat"><strong>0.50 → 0.80</strong><span>recall@5 lift from hybrid RAG in VoxCode</span></div>
         <div class="stat"><strong data-count="6">6</strong><span>LLM providers integrated behind one API</span></div>
       </div>
+
+      <div class="tech-strip reveal" aria-label="Tech I use">
+        <div class="tech-track">
+          <span><i class="fa-brands fa-python"></i> Python</span><span><i class="fa-solid fa-bolt"></i> FastAPI</span><span><i class="fa-solid fa-diagram-project"></i> LangGraph</span><span><i class="fa-solid fa-link"></i> LangChain</span><span><i class="fa-solid fa-brain"></i> OpenAI</span><span><i class="fa-solid fa-face-smile"></i> Hugging Face</span><span><i class="fa-solid fa-cube"></i> Qdrant</span><span><i class="fa-solid fa-palette"></i> ChromaDB</span><span><i class="fa-brands fa-docker"></i> Docker</span><span><i class="fa-brands fa-aws"></i> AWS</span><span><i class="fa-brands fa-microsoft"></i> Azure</span><span><i class="fa-solid fa-database"></i> MongoDB</span><span><i class="fa-solid fa-table"></i> MySQL</span><span><i class="fa-solid fa-layer-group"></i> Redis</span><span><i class="fa-brands fa-github"></i> GitHub Actions</span>
+        </div>
+      </div>
     </section>
 
     <!-- ABOUT -->
     <section class="section" id="about">
       <div class="section-head reveal">
-        <span class="kicker">01 · About</span>
+        <span class="kicker">Stage 01 · About</span>
         <h2>Turning messy information into answers you can trust</h2>
       </div>
       <div class="about-grid">
@@ -123,7 +130,7 @@
     <!-- EXPERIENCE -->
     <section class="section" id="experience">
       <div class="section-head reveal">
-        <span class="kicker">02 · Experience</span>
+        <span class="kicker">Stage 02 · Experience</span>
         <h2>Where I've worked</h2>
       </div>
       <div class="timeline">
@@ -153,7 +160,7 @@
     <!-- PROJECTS -->
     <section class="section" id="projects">
       <div class="section-head reveal">
-        <span class="kicker">03 · Projects</span>
+        <span class="kicker">Stage 03 · Projects</span>
         <h2>Things I've built</h2>
       </div>
 
@@ -208,7 +215,7 @@
     <!-- SKILLS -->
     <section class="section" id="skills">
       <div class="section-head reveal">
-        <span class="kicker">04 · Skills</span>
+        <span class="kicker">Stage 04 · Skills</span>
         <h2>Tools I work with</h2>
       </div>
       <div class="skills">
@@ -224,7 +231,7 @@
     <!-- EDUCATION & CERTIFICATIONS -->
     <section class="section" id="education">
       <div class="section-head reveal">
-        <span class="kicker">05 · Education</span>
+        <span class="kicker">Stage 05 · Education</span>
         <h2>Education &amp; certifications</h2>
       </div>
       <div class="edu-grid">
@@ -262,7 +269,7 @@
     <!-- ARCADE (the playful extra) -->
     <section class="section" id="arcade">
       <div class="section-head reveal">
-        <span class="kicker">06 · Arcade</span>
+        <span class="kicker">Stage 06 · Arcade</span>
         <h2>Take a break: play a game</h2>
         <p class="section-sub">Four small canvas games I built from scratch in plain JavaScript.</p>
       </div>
@@ -314,7 +321,7 @@
     <!-- CONTACT -->
     <section class="section" id="contact">
       <div class="contact reveal">
-        <span class="kicker">07 · Contact</span>
+        <span class="kicker">Stage 07 · Contact</span>
         <h2>Let's build something together</h2>
         <p>I'm looking for AI engineering roles where I can build and ship real AI features. The fastest way to reach me is email.</p>
         <div class="contact-actions">
@@ -335,9 +342,24 @@
     <span class="footer-dim">Built with plain HTML, CSS &amp; JavaScript · <span class="konami-hint" title="Try the Konami code">↑↑↓↓←→←→BA</span></span>
   </footer>
 
+  <!-- Game HUD: XP, level and quest log -->
+  <div class="game-hud" id="gameHud">
+    <button class="hud-pill" id="hudPill" aria-expanded="false" aria-controls="questLog">
+      <span class="hud-lvl">LV <strong id="hudLevel">1</strong></span>
+      <span class="hud-bar"><span class="hud-bar-fill" id="hudBarFill"></span></span>
+      <span class="hud-xp"><strong id="hudXp">0</strong> XP</span>
+      <i class="fa-solid fa-scroll"></i>
+    </button>
+    <div class="quest-log" id="questLog" hidden>
+      <div class="ql-head"><span>QUEST LOG</span><span id="questCount">0/9</span></div>
+      <ul id="questList"></ul>
+      <p class="ql-tip">Explore the site to earn XP. Psst… try the Konami code.</p>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=8.0"></script>
-  <script src="arcade.js?v=8.0"></script>
+  <script src="script.js?v=9.0"></script>
+  <script src="arcade.js?v=9.0"></script>
 </body>
 </html>

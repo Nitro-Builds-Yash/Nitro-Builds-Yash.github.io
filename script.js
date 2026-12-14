@@ -121,7 +121,7 @@ function initGrid() {
   const draw = () => {
     ctx.clearRect(0, 0, w, h);
     const horizon = h * 0.55, cx = w / 2;
-    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    ctx.strokeStyle = 'rgba(167,139,250,0.13)';
     ctx.lineWidth = 1;
     for (let i = -24; i <= 24; i++) {
       ctx.beginPath();
@@ -196,9 +196,147 @@ function initKonami() {
     if (i === code.length) {
       i = 0;
       document.body.classList.toggle('retro');
+      if (window.__awardQuest) window.__awardQuest('konami');
       showToast(document.body.classList.contains('retro') ? '🎮 Achievement unlocked: retro mode' : 'Retro mode off');
     }
   });
+}
+
+
+// Cursor spotlight on cards and a gentle 3D tilt on the player card.
+function initSpotlight() {
+  const cards = document.querySelectorAll('.project, .mini-card, .skill-group, .job-body, .edu-item, .cert-col, .stat');
+  cards.forEach((c) => {
+    c.classList.add('spot');
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+  const card = document.querySelector('.player-card');
+  if (!card || reduceMotion || !window.matchMedia('(hover: hover)').matches) return;
+  card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+  });
+  card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+}
+
+// Duplicate the tech strip so its scroll loops seamlessly.
+function initTechStrip() {
+  const track = document.querySelector('.tech-track');
+  if (!track) return;
+  track.innerHTML += track.innerHTML;
+  [...track.children].slice(track.children.length / 2).forEach((el) => el.setAttribute('aria-hidden', 'true'));
+}
+
+// Gamification: earn XP for exploring, unlock achievements, level up.
+function initQuests() {
+  const quests = [
+    { id: 'about', label: 'Read the origin story', xp: 100, section: 'about', icon: 'fa-user' },
+    { id: 'experience', label: 'Check the work history', xp: 100, section: 'experience', icon: 'fa-briefcase' },
+    { id: 'projects', label: 'Inspect the loot (projects)', xp: 150, section: 'projects', icon: 'fa-gem' },
+    { id: 'skills', label: 'Explore the skill tree', xp: 100, section: 'skills', icon: 'fa-sitemap' },
+    { id: 'education', label: 'Open the training records', xp: 100, section: 'education', icon: 'fa-graduation-cap' },
+    { id: 'arcade', label: 'Discover the arcade', xp: 100, section: 'arcade', icon: 'fa-gamepad' },
+    { id: 'play', label: 'Play a game', xp: 150, icon: 'fa-play' },
+    { id: 'resume', label: 'Grab the resume', xp: 150, icon: 'fa-file-arrow-down' },
+    { id: 'contact', label: 'Reach the final stage', xp: 100, section: 'contact', icon: 'fa-flag-checkered' },
+  ];
+  const secret = { id: 'konami', label: 'Secret: retro mode', xp: 250, icon: 'fa-star' };
+  const PER_LEVEL = 250;
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem('ay-quests') || '[]'); } catch { return []; } },
+    set(v) { try { localStorage.setItem('ay-quests', JSON.stringify(v)); } catch {} },
+  };
+  let done = new Set(store.get());
+  const all = [...quests, secret];
+  const xpOf = () => all.filter((q) => done.has(q.id)).reduce((a, q) => a + q.xp, 0);
+
+  const $ = (id) => document.getElementById(id);
+  const list = $('questList'), pill = $('hudPill'), log = $('questLog');
+  if (!list || !pill) return;
+
+  const render = () => {
+    const xp = xpOf();
+    const lvl = Math.floor(xp / PER_LEVEL) + 1;
+    $('hudLevel').textContent = lvl;
+    $('hudXp').textContent = xp;
+    $('hudBarFill').style.width = ((xp % PER_LEVEL) / PER_LEVEL) * 100 + '%';
+    const shown = done.has('konami') ? all : quests;
+    list.innerHTML = shown.map((q) => `<li class="${done.has(q.id) ? 'done' : ''}"><i class="fa-solid ${done.has(q.id) ? 'fa-circle-check' : q.icon}"></i><span>${q.label}</span><em>+${q.xp}</em></li>`).join('');
+    $('questCount').textContent = `${quests.filter((q) => done.has(q.id)).length}/${quests.length}`;
+    const pc = document.querySelector('.pc-lvl');
+    if (pc) pc.textContent = 'LVL ' + (21 + lvl);
+  };
+
+  const burst = () => {
+    if (reduceMotion) return;
+    const r = pill.getBoundingClientRect();
+    const colors = ['#8b5cf6', '#22d3ee', '#f472b6', '#facc15', '#4ade80'];
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('span');
+      p.className = 'pixel-bit';
+      p.style.left = r.left + r.width / 2 + 'px';
+      p.style.top = r.top + 'px';
+      p.style.background = colors[i % colors.length];
+      const a = Math.random() * Math.PI - Math.PI, d = 60 + Math.random() * 90;
+      p.style.setProperty('--dx', Math.cos(a) * d + 'px');
+      p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 900);
+    }
+  };
+
+  const award = (id) => {
+    if (done.has(id)) return;
+    const q = all.find((x) => x.id === id);
+    if (!q) return;
+    const before = Math.floor(xpOf() / PER_LEVEL);
+    done.add(id); store.set([...done]); render();
+    const after = Math.floor(xpOf() / PER_LEVEL);
+    pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
+    const msg = after > before ? `⬆ LEVEL UP! You're now level ${after + 1}` : `🏆 ${q.label}  +${q.xp} XP`;
+    achievement(msg, after > before);
+    if (after > before) burst();
+    if (quests.every((x) => done.has(x.id)) && id !== 'konami') setTimeout(() => achievement('👑 All quests complete. Thanks for exploring!', true), 1800);
+  };
+
+  const achievement = (text, big) => {
+    const el = document.createElement('div');
+    el.className = 'achv' + (big ? ' big' : '');
+    el.innerHTML = `<span class="achv-k">${big ? 'LEVEL UP' : 'ACHIEVEMENT'}</span><span>${text}</span>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 2800);
+  };
+  window.__awardQuest = award;
+
+  pill.addEventListener('click', () => {
+    const open = log.hidden;
+    log.hidden = !open;
+    pill.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (e) => {
+    if (!log.hidden && !e.target.closest('#gameHud')) { log.hidden = true; pill.setAttribute('aria-expanded', 'false'); }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const q = quests.find((x) => x.section === e.target.id);
+        if (q) { award(q.id); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.35 });
+    quests.filter((q) => q.section).forEach((q) => { const el = document.getElementById(q.section); if (el) io.observe(el); });
+  }
+  document.querySelectorAll('a[href$=".pdf"]').forEach((a) => a.addEventListener('click', () => award('resume')));
+  const start = document.getElementById('startGameBtn');
+  if (start) start.addEventListener('click', () => award('play'));
+  render();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -211,4 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initCopyEmail();
   initKonami();
+  initSpotlight();
+  initTechStrip();
+  initQuests();
 });
