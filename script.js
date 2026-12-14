@@ -201,7 +201,22 @@ function initKonami() {
   });
 }
 
+// Scroll to in-page sections without adding #section to the address bar.
+function initCleanAnchors() {
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href').slice(1);
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initCleanAnchors();
   initMenu();
   initScrollProgress();
   initReveal();
