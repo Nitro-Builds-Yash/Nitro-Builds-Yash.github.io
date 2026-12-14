@@ -341,3 +341,66 @@ body.retro .project, body.retro .mini-card, body.retro .skill-group, body.retro 
   .reveal { opacity: 1; transform: none; transition: none; }
   .dot, .term-caret { animation: none; }
 }
+
+/* ==========================================================================
+   v8.1 — new type + game touches (still monochrome)
+   ========================================================================== */
+:root {
+  --font: 'Space Grotesk', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --display: 'Chakra Petch', 'Space Grotesk', sans-serif;
+}
+h1, h2, h3, .pc-name, .stat strong, .metrics strong, .btn { font-family: var(--display); }
+.hero h1 { letter-spacing: -0.01em; font-weight: 700; }
+.section-head h2, .contact h2 { letter-spacing: -0.01em; font-weight: 700; text-transform: none; }
+
+/* Pixel stage labels with a blinking cursor block */
+.kicker { font-family: var(--pixel); font-size: 0.58rem; color: var(--text-2); letter-spacing: 0.06em; }
+.kicker::before { content: '▶ '; animation: blink 1.2s steps(1) infinite; }
+
+/* PRESS START */
+.press-start { font-family: var(--pixel); font-size: 0.62rem; color: var(--text-2); margin-bottom: 0.9rem; animation: blink 1.4s steps(1) infinite; }
+
+/* Glitch on the name */
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; color: #fff; -webkit-text-fill-color: #fff; opacity: 0; pointer-events: none; }
+.glitch:hover::before { opacity: 0.7; animation: glitch-a 0.35s steps(2) infinite; clip-path: inset(0 0 55% 0); transform: translate(-3px, -1px); }
+.glitch:hover::after { opacity: 0.7; animation: glitch-b 0.35s steps(2) infinite; clip-path: inset(50% 0 0 0); transform: translate(3px, 1px); }
+@keyframes glitch-a { 50% { transform: translate(3px, 0); clip-path: inset(10% 0 60% 0); } }
+@keyframes glitch-b { 50% { transform: translate(-3px, 0); clip-path: inset(60% 0 5% 0); } }
+
+/* HUD corner brackets on cards */
+.project, .mini-card, .skill-group, .job-body, .edu-item, .cert-col { position: relative; }
+.project::after, .mini-card::after, .skill-group::after, .job-body::after, .edu-item::after, .cert-col::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.25s, inset 0.25s;
+  background:
+    linear-gradient(#fff,#fff) top left / 14px 2px, linear-gradient(#fff,#fff) top left / 2px 14px,
+    linear-gradient(#fff,#fff) top right / 14px 2px, linear-gradient(#fff,#fff) top right / 2px 14px,
+    linear-gradient(#fff,#fff) bottom left / 14px 2px, linear-gradient(#fff,#fff) bottom left / 2px 14px,
+    linear-gradient(#fff,#fff) bottom right / 14px 2px, linear-gradient(#fff,#fff) bottom right / 2px 14px;
+  background-repeat: no-repeat;
+}
+.project:hover::after, .mini-card:hover::after, .skill-group:hover::after, .job-body:hover::after, .edu-item:hover::after, .cert-col:hover::after { opacity: 1; inset: -5px; }
+
+/* Rarity badges */
+.rarity { font-family: var(--pixel); font-size: 0.5rem; letter-spacing: 0.04em; padding: 0.45rem 0.6rem; }
+.project.featured { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
+.project.featured:hover { box-shadow: 0 0 0 1px #fff, 0 20px 60px rgba(255,255,255,0.08); }
+
+/* Achievements label above stats */
+.stats-label { max-width: var(--max); width: 100%; margin: 3.5rem auto 0.7rem; font-family: var(--pixel); font-size: 0.55rem; color: var(--text-3); letter-spacing: 0.06em; }
+.stats-label + .stats { margin-top: 0; }
+.stat { transition: background 0.2s; }
+.stat:hover { background: rgba(255,255,255,0.04); }
+
+/* Chunky pixel buttons */
+.btn-solid, .btn-outline { border-radius: 6px; }
+.btn-solid { box-shadow: 4px 4px 0 #6b6b6b; }
+.btn-solid:hover { box-shadow: 6px 6px 0 #6b6b6b; transform: translate(-2px,-2px); }
+.btn-solid:active { box-shadow: 1px 1px 0 #6b6b6b; transform: translate(2px,2px); }
+.btn-small { box-shadow: 3px 3px 0 #6b6b6b; }
+.btn-outline { box-shadow: 4px 4px 0 #2a2a30; }
+.btn-outline:hover { box-shadow: 6px 6px 0 #3a3a42; transform: translate(-2px,-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kicker::before, .press-start { animation: none; }
+}
