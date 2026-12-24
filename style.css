@@ -16,9 +16,10 @@
   --accent: #ffffff;
   --green: #4ade80;
   --radius: 14px;
-  --font: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --font: 'DM Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --mono: 'Space Mono', ui-monospace, Consolas, monospace;
   --pixel: 'Press Start 2P', var(--mono);
+  --display: 'Space Grotesk', var(--font);
   --max: 1120px;
 }
 
@@ -342,3 +343,6 @@ body.retro .project, body.retro .mini-card, body.retro .skill-group, body.retro 
   .dot, .term-caret { animation: none; }
 }
 .project p a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+h1, h2, h3, .pc-name, .stat strong, .metrics strong { font-family: var(--display); letter-spacing: -0.02em; }
+body.retro h1, body.retro h2, body.retro .project h3 { font-family: var(--pixel); letter-spacing: 0; }
