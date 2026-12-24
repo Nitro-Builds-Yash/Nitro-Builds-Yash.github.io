@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Font options</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700&family=Syne:wght@600;800&family=Manrope:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  body { background:#0a0a0b; color:#f4f4f5; margin:0; padding:2rem 1.2rem; font-family:system-ui; }
+  .opt { max-width:760px; margin:0 auto 1.6rem; border:1px solid #27272a; border-radius:16px; padding:1.6rem 1.6rem 1.4rem; background:#111114; }
+  .label { font-family:'Space Mono',monospace; font-size:.75rem; color:#a1a1aa; letter-spacing:.08em; text-transform:uppercase; margin-bottom:1rem; display:flex; justify-content:space-between; }
+  .label b { color:#fff; background:#fff; color:#000; padding:.1rem .5rem; border-radius:5px; }
+  h1 { font-size:clamp(1.9rem,5vw,2.9rem); line-height:1.1; margin:0 0 .8rem; }
+  p { font-size:1.05rem; line-height:1.65; color:#d4d4d8; margin:0 0 1rem; }
+  .row { display:flex; gap:.6rem; flex-wrap:wrap; }
+  .chip { font-family:'Space Mono',monospace; font-size:.75rem; border:1px solid #3f3f46; padding:.25rem .6rem; border-radius:6px; color:#d4d4d8; }
+  h3 { font-size:1.25rem; margin:1.1rem 0 .3rem; }
+  .a h1,.a h3 { font-family:'Sora'; font-weight:800; letter-spacing:-.03em; } .a p { font-family:'Plus Jakarta Sans'; }
+  .b h1,.b h3 { font-family:'Syne'; font-weight:800; letter-spacing:-.01em; } .b p { font-family:'Manrope'; }
+  .c h1 { font-family:'Instrument Serif'; font-weight:400; font-size:clamp(2.3rem,6vw,3.5rem); letter-spacing:-.01em; } .c h1 em { font-style:italic; color:#d4d4d8; } .c h3 { font-family:'Instrument Serif'; font-weight:400; font-size:1.6rem; } .c p { font-family:'Inter'; }
+  .d h1,.d h3 { font-family:'Bricolage Grotesque'; font-weight:800; letter-spacing:-.03em; } .d p { font-family:'Figtree'; }
+</style>
+</head>
+<body>
+  <div class="opt a">
+    <div class="label"><span>Option A · Sora + Plus Jakarta Sans</span><b>Modern tech</b></div>
+    <h1>Hi, I'm Athota Yashwanth.<br>I build AI that ships.</h1>
+    <p>AI Engineer working across data engineering, full stack and Generative AI: Python ETL pipelines, REST APIs, and LLM, RAG and agent systems.</p>
+    <h3>VoxCode</h3><div class="row"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">MCP</span></div>
+  </div>
+  <div class="opt b">
+    <div class="label"><span>Option B · Syne + Manrope</span><b>Bold &amp; artistic</b></div>
+    <h1>Hi, I'm Athota Yashwanth.<br>I build AI that ships.</h1>
+    <p>AI Engineer working across data engineering, full stack and Generative AI: Python ETL pipelines, REST APIs, and LLM, RAG and agent systems.</p>
+    <h3>VoxCode</h3><div class="row"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">MCP</span></div>
+  </div>
+  <div class="opt c">
+    <div class="label"><span>Option C · Instrument Serif + Inter</span><b>Elegant</b></div>
+    <h1>Hi, I'm <em>Athota Yashwanth</em>.<br>I build AI that ships.</h1>
+    <p>AI Engineer working across data engineering, full stack and Generative AI: Python ETL pipelines, REST APIs, and LLM, RAG and agent systems.</p>
+    <h3>VoxCode</h3><div class="row"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">MCP</span></div>
+  </div>
+  <div class="opt d">
+    <div class="label"><span>Option D · Bricolage Grotesque + Figtree</span><b>Friendly &amp; punchy</b></div>
+    <h1>Hi, I'm Athota Yashwanth.<br>I build AI that ships.</h1>
+    <p>AI Engineer working across data engineering, full stack and Generative AI: Python ETL pipelines, REST APIs, and LLM, RAG and agent systems.</p>
+    <h3>VoxCode</h3><div class="row"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">MCP</span></div>
+  </div>
+</body>
+</html>
