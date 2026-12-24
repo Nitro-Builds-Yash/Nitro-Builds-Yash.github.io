@@ -341,3 +341,4 @@ body.retro .project, body.retro .mini-card, body.retro .skill-group, body.retro 
   .reveal { opacity: 1; transform: none; transition: none; }
   .dot, .term-caret { animation: none; }
 }
+.project p a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
